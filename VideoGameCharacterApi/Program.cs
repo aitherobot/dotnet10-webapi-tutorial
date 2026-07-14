@@ -1,4 +1,5 @@
 using Scalar.AspNetCore;
+using VideoGameCharacterApi.Services;
 
 namespace VideoGameCharacterApi;
 
@@ -13,6 +14,8 @@ public class Program
         builder.Services.AddControllers();
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
+        
+        builder.Services.AddScoped<IVideoGameCharacterService, VideoGameCharacterService>();
 
         var app = builder.Build();
 
